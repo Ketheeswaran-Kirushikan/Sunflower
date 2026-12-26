@@ -1,0 +1,20 @@
+{
+  "name": "heliotrope",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./",
+    "offline": "npm run build && node scripts/offline.js",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "check:ui": "node tests/browser.js"
+  },
+  "devDependencies": {
+    "@fontsource/alex-brush": "^6.0.0",
+    "@fontsource/cormorant-garamond": "^6.0.0",
+    "@fontsource/great-vibes": "^6.0.0",
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

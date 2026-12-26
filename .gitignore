@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.playwright-mcp/
+.checks/
+*.log
+.vercel/
+.env
+.env.*
+!.env.example
+/Heliotrope*.jpg
+/Heliotrope*.mp4
+/Heliotrope*.zip

@@ -1,0 +1,147 @@
+/* Only this chapter extends the document. The root viewport handles touch,
+   keyboard, trackpad and scrollbar movement without a nested scroll box. */
+#book.travelling {
+  height: auto;
+  overflow: visible;
+  touch-action: auto;
+  overflow-anchor: none;
+}
+#book.travelling #pages {
+  position: relative;
+  height: 580vh;
+  --flight-size: 480svh;
+  height: calc(100dvh + var(--flight-size) + var(--meeting-range,0px));
+  overflow: visible;
+}
+#book.travelling :is(#light,#sound), #book.travelling .garden { position: fixed }
+#book.travelling #announcement { top:0 }
+.page.journey {
+  position: sticky;
+  top: 0;
+  bottom: auto;
+  height: 100vh;
+  height: 100dvh;
+  background: #f5ebda;
+  cursor: default;
+}
+.page.journey:not(.settled) { mask: none; animation: ink .88s ease-out both }
+.flight-art, .airport, .city, .flight-art picture, .flight-art picture img,
+.ocean, .window-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ocean { object-fit: cover; object-position: 35% 50% }
+.city { transform-origin: 22% 56% }
+.city picture img { object-fit: cover; object-position: 5% 50% }
+.airport {
+  transform-origin: 14% 54%;
+  mask-image: linear-gradient(transparent 38.5%, black 61.5%);
+  mask-repeat: no-repeat;
+  mask-size: 100% 260%;
+  mask-position: bottom;
+}
+.airport.arrival { transform-origin: 83% 49% }
+.window-light {
+  background: radial-gradient(ellipse 25% 15% at 75% 53%,#ffe88e7a,transparent),
+    linear-gradient(112deg,transparent 39%,#fffce94d 44%,transparent 57%);
+  mix-blend-mode: screen;
+}
+.arrival .window-light {
+  background: radial-gradient(ellipse 24% 14% at 28% 59%,#ffcc7191,transparent),
+    linear-gradient(65deg,transparent 40%,#fff5ba69 47%,transparent 68%);
+}
+.guest, .journey-boy, .airliner, .bank-cloud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: center;
+}
+.guest { height: min(10.7dvh,15vw); opacity: .92; aspect-ratio: .65 }
+.guest + .guest { height: min(8.3dvh,11vw); aspect-ratio: .73 }
+.guest img { height: 100% }
+.guest + .guest img { margin-left: auto }
+.journey-boy {
+  height: min(32.8dvh,53.5vw);
+  aspect-ratio: 411 / 520;
+  transform-origin: 50% 100%;
+}
+.journey-boy::before {
+  content: "";
+  position: absolute;
+  inset: 94% 4% -2% 12%;
+  background: radial-gradient(ellipse closest-side, #4b291ab8, #4b301c42 60%, transparent);
+}
+.journey-boy::after {
+  content: "";
+  position: absolute;
+  right: -65%;
+  bottom: -3%;
+  width: 125%;
+  height: 10%;
+  background: radial-gradient(ellipse closest-side,#522c1a49,transparent);
+  rotate: 5deg;
+}
+.arrival .journey-boy::after { right: 34%; rotate: -5deg }
+.pose {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 96%;
+}
+.pose img { height: 100%; width: 100%; object-fit: contain }
+.bank-cloud, .airliner { width: 100%; height: auto; pointer-events: none }
+.airliner { z-index: 1; aspect-ratio: 1440 / 547 }
+.bank-cloud:nth-last-child(-n+3) { z-index: 2 }
+
+/* Moonlight over the paper, with warm light left in the concourses. */
+.flight-art::after, .airport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity .65s;
+  mix-blend-mode: multiply;
+}
+.flight-art::after { background: linear-gradient(#223760, #839bce 44%, #e0e0f4 72%, #879ccc) }
+.airport::after {
+  background: radial-gradient(ellipse at 73% 53%, #fff8da, #798dc3 49%, #45558c);
+}
+.arrival::after { background: radial-gradient(ellipse at 31% 55%,#fff7e3,#768cc1 58%,#475a8b) }
+.night :is(.flight-art,.airport)::after { opacity: 1 }
+.night .journey-boy { z-index: 1; filter: brightness(1.06) }
+.night .window-light { z-index: 1 }
+
+.flight-hint {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom), 1.4dvh);
+  left: 50%;
+  translate: -50%;
+  padding: .22em .6em;
+  width: max-content;
+  color: #4e301c;
+  font: 400 clamp(24px,min(4.3dvh,7.5vw),48px)/1.15 var(--script);
+  text-align: center;
+  text-shadow: 0 1px 3px #fff6de, 0 0 .35em #fff5d6;
+  isolation: isolate;
+}
+.flight-hint { pointer-events: none }
+.flight-hint::before {
+  content: "";
+  position: absolute;
+  inset: -.35em -.8em;
+  background: radial-gradient(ellipse closest-side,#fff4deed 30%,#fff6e1ad 60%,transparent);
+  z-index: -1;
+}
+.night .flight-hint { color: #fff3d5; text-shadow: 0 1px 4px #142142 }
+.night .flight-hint::before {
+  background: radial-gradient(ellipse closest-side,#1a233dde 20%,#1a233d8c 63%,transparent);
+}
+.journey[inert] :is(.flight-hint,.meeting) { visibility: hidden }
+@media (max-aspect-ratio: 2/3) {
+  .flight-hint { bottom: max(env(safe-area-inset-bottom), 3dvh) }
+}
+#book.travelling #pages.short-flight { --flight-size: 235svh }
+.flight-ruler { position: absolute; top: 0; height: var(--flight-size); pointer-events: none }

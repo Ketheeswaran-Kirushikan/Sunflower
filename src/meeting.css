@@ -1,0 +1,162 @@
+.outside .arrival .journey-boy { visibility: hidden }
+.meeting {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  --wash: #fff2da;
+  --writing: #482817;
+  --accent: #903917;
+  --answer: clamp(19px, min(3.25dvh,3.5vw), 34px);
+  color: var(--writing);
+}
+.terrace,.terrace :is(.view,picture,img,.glints),.borders {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.terrace {
+  mask-image:linear-gradient(90deg,transparent 41.666%,#000 58.334%);
+  mask-size:240% 100%;
+  mask-repeat:no-repeat;
+}
+.view,.borders { transform-origin:50% 73% }
+.glints {
+  background:radial-gradient(ellipse 35% 36% at 25% 50%,#ffe48e61,transparent),
+    linear-gradient(119deg,transparent 26%,#fff8d533 34%,transparent 38%);
+  mix-blend-mode:screen;
+  animation:golden-hour 13s ease-in-out infinite alternate;
+}
+@keyframes golden-hour { to {translate:7% 2%; opacity:.3} }
+.borders { z-index:2 }
+.borders .grasses i { width:min(47vw,53dvh); bottom:-2%; filter:sepia(.28) }
+.borders .petal { background:linear-gradient(140deg,#a76b1a,#ffe778); opacity:.8 }
+.borders .butterfly { width:clamp(19px,3.2vw,56px); top:61%; left:5% }
+.borders .butterfly.second { left:71%; top:64% }
+.first-look,.together {
+  position:absolute;
+  translate:-50% -100%;
+  pointer-events:none;
+}
+.meeting :is(.traveller,.first-look,.together) { z-index:1 }
+.first-look img,.pair { display:block; height:100%; width:auto }
+.first-look { aspect-ratio:349 / 900 }
+.together { left:50%; aspect-ratio:1100 / 850 }
+.pair { width:100%; overflow:visible }
+.first-look::before,.together::before,.together::after {
+  content:"";
+  position:absolute;
+  width:36%;
+  height:7%;
+  bottom:-3%;
+  left:calc(50% - var(--gap)/2);
+  translate:-50%;
+  background:radial-gradient(ellipse closest-side,#421f0dba,#53351a55 56%,transparent);
+  z-index:-1;
+}
+.together::after { left:calc(50% + var(--gap)/2) }
+.first-look::before { width:128%;left:50% }
+.pair .sway { animation:stem-motion 5.4s ease-in-out infinite alternate }
+@keyframes stem-motion { from { transform:rotate(-1.1deg) } to { transform:rotate(1.3deg) } }
+.pair .his > g,.first-look img,.pair .hers > g {
+  transform-origin:0 100%;
+  animation:breathing 3.3s ease-in-out infinite alternate;
+}
+.pair .hers > g { animation-delay:-2s }
+@keyframes breathing { to { scale:1 1.004 } }
+.nod .his { transform-origin:35% 95%; animation:acknowledge .72s ease-in-out }
+@keyframes acknowledge { 46% { rotate:1.1deg; scale:1 .989 } }
+@media (prefers-reduced-motion:no-preference) {
+  .first-stride { translate:var(--stride) 0; animation:first-step .85s ease-in-out }
+  .first-stride .lead-foot {
+    position:absolute; inset:0;
+    background:center / contain no-repeat;
+    animation:lead-foot .85s steps(1);
+  }
+  /* The wrapper stays mounted while individual walking frames change. */
+  .first-stride .pose { animation:stand-down .85s steps(1) }
+}
+@keyframes first-step { from { translate:0 0 } 50% { translate:8% -1% } }
+@keyframes lead-foot {
+  0%,100% { background-image:url('/art/at-rest.webp') }
+  16% { background-image:url('/art/carry2.webp') }
+  46% { background-image:url('/art/carry3.webp') }
+  75% { background-image:url('/art/carry4.webp') }
+}
+@keyframes stand-down { 0%,99% { opacity:0 } }
+
+.verse {
+  position:absolute;
+  left:50%;
+  top:26%;
+  translate:-50% -50%;
+  width:min(69vw, 20em);
+  text-align:center;
+  text-wrap:balance;
+  font:400 clamp(34px,min(5.1vw,6.9dvh),82px)/1.12 var(--script);
+  -webkit-text-stroke:.007em;
+  text-shadow:0 1px 4px var(--wash),0 0 .3em var(--wash);
+  z-index:3;
+  isolation:isolate;
+}
+.verse::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-1em -.75em;
+  pointer-events:none;
+  background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--wash) 86%,transparent) 18%,
+    color-mix(in srgb,var(--wash) 65%,transparent) 54%,transparent);
+}
+.sorry p+p { margin-top:.2em }
+.return-path {
+  position:absolute;
+  right:var(--margin);
+  bottom:max(env(safe-area-inset-bottom),var(--margin));
+  display:flex;
+  gap:9px;
+  z-index:3;
+}
+.return-path button,.skip-cat {
+  background:color-mix(in srgb,var(--wash) 88%,transparent);
+  border:1px solid color-mix(in srgb,currentColor 65%,transparent);
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+}
+.return-path svg { fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; width:26px }
+.night .meeting { --wash:#192441; --writing:#ffefcb; --accent:#ffcf85 }
+.night .meeting :is(button,input):focus-visible { outline-color:#ffe3ac }
+.night .terrace .view::after {
+  position:absolute;
+  inset:0;
+  content:"";
+  background:linear-gradient(#162448,#586ba0 51%,#8a96c1 69%,#3c4b77);
+  mix-blend-mode:multiply;
+}
+.night .terrace img { filter:saturate(.65) }
+.night .meeting:not(.inside) :is(.together,.first-look,.traveller) {filter:brightness(.84) saturate(.9) drop-shadow(0 0 5px #ffd27959)}
+@media (max-aspect-ratio: 4/3) {
+  .verse { width:86%; font-size:min(6.8vw,5.6dvh); top:28% }
+}
+@media (max-aspect-ratio: 2/3), (max-width:610px) and (orientation:portrait) {
+  .meeting { --answer:clamp(19px,min(5.85vw,2.86dvh),27px) }
+  .verse { width:93%; font-size:min(10vw,5.1dvh); top:31% }
+  .verse::before { inset:-1.15em -.42em }
+  .verse.sorry { top:32%; font-size:min(11vw,5.6dvh) }
+  .borders .butterfly { left:1%; top:58% }
+  .borders .butterfly.second { left:74%; top:62% }
+}
+@media (max-height:600px) and (orientation:landscape) {
+  .verse { width:78%; font-size:6dvh; top:27% }
+  .meeting { --answer:clamp(15px,4.6dvh,21px) }
+  .verse small { margin-top:-.35em }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verse { transform:none !important }
+  .glints { display:none }
+}

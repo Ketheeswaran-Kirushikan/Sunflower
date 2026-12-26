@@ -1,0 +1,187 @@
+/* The pendant and its pointer both hang from one point on the ceiling. */
+.fixture {
+  --drop:26dvh;
+  --lamp-size:min(17dvh,19vw);
+  --weight:clamp(15px,2.6vmin,26px);
+  position:absolute;
+  top:0;
+  left:77%;
+  width:0;
+  height:var(--drop);
+  z-index:3;
+  color:#512e1b;
+}
+.fixture::before,.fixture::after,.silk::before,.silk i::before {
+  content:"";
+  position:absolute;
+  left:50%;
+  translate:-50% 0;
+}
+.fixture::before {
+  height:7dvh;
+  width:4px;
+  background:linear-gradient(90deg,#251827,#9c7146,#452527);
+}
+.fixture::after {
+  width:min(88vw,110dvh);
+  aspect-ratio:1;
+  translate:-50% -37%;
+  border-radius:50%;
+  background:radial-gradient(closest-side,#fff6c978 0%,#ffe18e30 30%,transparent);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .95s;
+}
+.shade {
+  position:absolute;
+  z-index:1;
+  top:4dvh;
+  width:var(--lamp-size);
+  translate:-50% 0;
+  filter:brightness(calc(1 - var(--night)*.57)) saturate(.77);
+  transition:filter .78s;
+  pointer-events:none;
+}
+.lamp-on .shade { filter:brightness(1.24) saturate(.95) drop-shadow(0 6px 17px #ffdc83) }
+.lamp-on .fixture::after { opacity:1 }
+.cord {
+  position:absolute;
+  z-index:2;
+  left:0;
+  translate:-50% 0;
+  bottom:-29px;
+  top:calc(4dvh + var(--lamp-size)*.623);
+  width:58px;
+  touch-action:none;
+  cursor:grab;
+  border-radius:48%;
+}
+.cord:focus-visible { outline-color:#ffedab; outline-offset:-4px }
+.silk {
+  position:absolute;
+  inset:0 0 29px;
+  pointer-events:none;
+  transform-origin:50% 0;
+  transition:bottom .48s cubic-bezier(.25,1.61,.52,1),rotate .43s;
+}
+.silk::before {
+  top:0;
+  bottom:0;
+  width:3px;
+  border-radius:3px;
+  background:repeating-linear-gradient(149deg,#865536 0,#e6b660 2px,#ffefaf 4px);
+  box-shadow:0 0 1px #512d20,1px 1px 4px #25152c8a;
+}
+.silk i {
+  position:absolute;
+  bottom:0;
+  translate:-50% 50%;
+  width:var(--weight);
+  aspect-ratio:.75;
+  border-radius:44% 47% 50% 50%;
+  border:1px solid #985120;
+  background:radial-gradient(ellipse at 34% 28%,#fff4bf 6%,#edb54c 26%,#ad5922 62%,#60301c 88%);
+  box-shadow:inset 0 -2px 3px #ffca5caa,0 1px 4px #4e1c1985,0 0 9px #ffdf7e88;
+  transition:scale .3s;
+}
+.silk i::before {
+  top:-14%;
+  width:65%;
+  height:30%;
+  border-radius:42%;
+  background:linear-gradient(90deg,#85531f,#ffde93,#88501d);
+  box-shadow:0 1px 1px #643920;
+}
+.cord:enabled:is(:hover,:focus-visible) .silk { rotate:2deg; bottom:24px }
+.cord:enabled:is(:hover,:focus-visible) .silk i { scale:1.13 }
+.cord.pulling { cursor:grabbing }
+.cord.pulling:enabled .silk { bottom:calc(29px - var(--stretch,13px)); rotate:0deg; transition:bottom .08s }
+.pull-tip {
+  position:absolute;
+  right:57px;
+  bottom:-14px;
+  width:min(328px,58vw);
+  padding:19px 19px 9px;
+  text-align:center;
+  background:linear-gradient(162deg,#fff9e3e6,#fff8eac9),url(/fibres.svg),#eacc94;
+  border:1.4px solid #a76a35;
+  border-radius:6% 8% 5% 6% / 11% 9% 8% 11%;
+  box-shadow:0 5px 18px #18122c3d,inset 0 0 14px #eaac6238;
+  animation:show-paper .72s both;
+}
+@keyframes show-paper { from { opacity:0; transform:translate(-7px,4px) rotate(-1deg) } }
+.pull-tip::after {
+  content:"";
+  position:absolute;
+  bottom:8px;
+  right:-9px;
+  width:15px;
+  height:15px;
+  rotate:45deg;
+  background:#fff5dc;
+  border:solid #a76a35;
+  border-width:1px 1px 0 0;
+}
+.miniature {
+  width:30px;
+  height:46px;
+  object-fit:cover;
+  object-position:top;
+  float:left;
+  margin:-8px 5px -3px -9px;
+  rotate:-15deg;
+}
+.pull-tip p:first-of-type { font:400 26px/1.09 var(--script); -webkit-text-stroke:.15px }
+.pull-tip p+p { font:600 18px/1.17 var(--serif); text-wrap:balance; padding-top:.42em }
+.pull-tip button {
+  font:600 18px/1 var(--serif);
+  color:#833618;
+  min-height:44px;
+  padding:0 1em;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.24em;
+}
+.meeting .pull-tip button:focus-visible { outline-color:#914729; outline-offset:-2px }
+.pull-hand {
+  position:absolute;
+  width:59px;
+  left:calc(100% + 40px);
+  bottom:0;
+  z-index:3;
+  animation:pull-down 2.4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes pull-down {
+  0%,85%,100% { translate:0 -15px; opacity:0 }
+  20%,38% { translate:0 -2px; opacity:1 }
+  65% { translate:0 16px; opacity:1 }
+}
+@media (max-width:620px) {
+  .fixture { left:76%; --drop:26dvh }
+  .pull-tip { width:60vw; right:39px; padding:13px 10px 1px }
+  .pull-tip p:first-of-type { font-size:22px }
+  .pull-tip p+p { font-size:16.5px }
+  .miniature { margin:-4px 1px -4px 2px; width:22px; height:40px }
+  .pull-hand { left:calc(100% + 26px); width:49px }
+}
+@media (min-aspect-ratio:2/3) and (max-aspect-ratio:4/3) {
+  .fixture { --drop:21dvh; --lamp-size:12.6dvh }
+  .pull-tip { padding:12px 16px 1px }
+}
+@media (max-height:660px) and (orientation:landscape) {
+  .fixture { --drop:25dvh; --lamp-size:13dvh }
+  .pull-tip {
+    bottom:-7px; width:min(398px,62vw); padding:7px 66px 8px 9px;
+    right:42px;
+  }
+  .pull-tip p:first-of-type { font-size:clamp(17px,5dvh,23px) }
+  .pull-tip p+p { font-size:clamp(14px,3.9dvh,17px); padding-top:.15em }
+  .pull-tip::after { bottom:4px }
+  .pull-tip button { font-size:16px; padding:0 .4em; position:absolute; right:10px; bottom:calc(50% - 22px) }
+  .miniature { width:21px; margin:0 4px 0 0 }
+  .pull-hand { left:calc(100% + 30px); width:45px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pull-hand { opacity:.85 }
+}

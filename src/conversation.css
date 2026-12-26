@@ -1,0 +1,324 @@
+/* Each reply changes the illustration in the same part of the sky. */
+.meeting .verse[data-prompt] { top:24%; width:min(82vw,20em) }
+.meeting .verse.greeting { top:25%; font-size:min(11vw,8dvh) }
+.verse[data-prompt] .question { text-wrap:balance }
+.verse[data-prompt] button {
+  font:600 var(--answer)/1.08 var(--serif);
+  color:var(--accent);
+  text-shadow:0 1px 4px var(--wash),0 0 9px var(--wash);
+  min-height:44px;
+  -webkit-text-stroke:0;
+  transition:color .26s;
+}
+.verse[data-prompt] button[aria-pressed=true] { color:var(--writing) }
+.verse[data-prompt] small,.gesture {
+  display:block;
+  font:italic 600 clamp(17px,2.45dvh,28px)/1.14 var(--serif);
+  -webkit-text-stroke:0;
+  margin-top:.32em;
+  animation:ink .62s both;
+}
+.verse[data-prompt] small { position:absolute; top:100%; width:100% }
+.meeting .meet::before,.meeting .greeting::before { inset:-1.3em -1.5em; filter:blur(.12em) }
+.invitation { transition:opacity .5s,translate .6s }
+.meet.leaving .invitation { opacity:0; translate:0 -.35em; pointer-events:none; visibility:hidden; transition:opacity .5s,translate .6s,visibility 0s .6s }
+.verse.meet.leaving small { top:32%; font:400 .78em/1.1 var(--script) }
+.meet .answers {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:.44em auto 0;
+  gap:1.15em;
+}
+.meet .answers button {
+  font-size:calc(var(--answer)*1.09);
+  min-width:3.7em;
+  padding:.2em;
+  position:relative;
+  letter-spacing:.085em;
+}
+.meet .answers button::after {
+  content:"";
+  position:absolute;
+  inset:85% 5% 0;
+  border-top:1.5px solid;
+  border-radius:50%;
+  rotate:-3deg;
+  transition:scale .3s;
+}
+.meet .answers button:hover::after { scale:1.24 1.1 }
+
+/* Little painted objects, each with a handwritten ink mark when chosen. */
+.souvenirs,.flutter {
+  width:min(100%,11em);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin:.28em auto 0;
+  position:relative;
+}
+.souvenirs button,.flutter button { position:relative; isolation:isolate }
+.miniature {
+  display:block;
+  margin:0 auto .32em;
+  height:min(10.5dvh,15vw);
+  aspect-ratio:1;
+  overflow:hidden;
+  transition:rotate .38s, scale .38s;
+  filter:drop-shadow(0 .1em .09em #4c26052b);
+}
+.miniature img { width:100%; height:100%; object-fit:contain }
+.souvenirs button:nth-child(2) img {
+  height:auto;
+  width:113%;
+  margin:-3% 0 0 -7%;
+  mask-image:linear-gradient(#000 29%,transparent 34%);
+}
+.souvenirs button:first-child .miniature { scale:.88; rotate:-8deg }
+.souvenirs button:is(:hover,[aria-pressed=true]) .miniature { scale:1.1; rotate:4deg }
+.souvenirs button[aria-pressed=true]::after {
+  content:"";
+  position:absolute;
+  inset:auto 14% -.14em;
+  height:.23em;
+  background:#e89d33a6;
+  clip-path:polygon(0 25%,78% 0,100% 47%,90% 50%,97% 80%,13% 100%,17% 80%,1% 75%);
+  animation:mark-answer .46s both;
+  transform-origin:left;
+}
+@keyframes mark-answer { from {scale:0 1} }
+.laughing-pose,.on-sleeve,.little-friend,.garden-wings { display:none }
+.meeting:is([data-scene=notice][data-notice],[data-scene=feeling][data-feeling="2"]) .waiting-pose { display:none }
+.meeting:is([data-scene=notice][data-notice],[data-scene=feeling][data-feeling="2"]) .laughing-pose { display:inline }
+.meeting[data-scene=notice][data-notice="2"] .little-friend {
+  display:block;
+  position:absolute;
+  height:32%;
+  left:-8%;
+  bottom:-1%;
+  animation:sneak-in .55s both;
+}
+@keyframes sneak-in { from { translate:-65% 15%; opacity:0 } }
+
+/* The butterfly follows the finger. All three labels also work on their own. */
+.flutter {
+  --landing:50%;
+  --size:clamp(46px,min(13vw,8.7dvh),97px);
+  width:min(100%,12em);
+  touch-action:pan-y pinch-zoom;
+  cursor:grab;
+  margin-top:.33em;
+}
+.flutter button {
+  padding:calc(var(--size) + 1.15em) .04em .34em;
+  text-wrap:balance;
+  cursor:inherit;
+}
+.flutter button::before {
+  content:"";
+  position:absolute;
+  top:calc(var(--size) + .46em);
+  left:50%;
+  width:.43em;
+  height:.43em;
+  translate:-50% -50%;
+  background:var(--wash);
+  border:1.5px solid var(--accent);
+  border-radius:50%;
+}
+.flutter button:nth-of-type(2)::before { top:calc(var(--size) - .15em) }
+.flutter button:hover::before { scale:1.25 }
+.flutter button[aria-pressed=true]::before { background:var(--accent); box-shadow:0 0 .38em #eaaf39a8 }
+.flight-thread {
+  width:69%;
+  height:calc(var(--answer)*1.05);
+  position:absolute;
+  top:calc(var(--size) - var(--answer)*.32);
+  left:15.5%;
+  stroke:var(--accent);
+  fill:none;
+  stroke-dasharray:3 3;
+}
+.flight-thread path { vector-effect:non-scaling-stroke; stroke-width:1.35px }
+.wanderer {
+  position:absolute;
+  left:var(--landing);
+  top:0;
+  translate:-50% -10%;
+  width:var(--size);
+  pointer-events:none;
+  transition:left .54s cubic-bezier(.23,.74,.26,1);
+}
+.wanderer img { width:100%; animation:wingbeat 1.5s ease-in-out infinite alternate }
+@keyframes wingbeat { to { transform:rotateY(48deg) rotateZ(-5deg) } }
+.flutter.dragging { cursor:grabbing }
+.dragging .wanderer { transition:none }
+.feeling[data-selection="0"] .flutter { --landing:16.6667% }
+.feeling[data-selection="2"] .flutter { --landing:83.3333% }
+.feeling.selected .gesture { visibility:hidden }
+.verse.feeling small { top:auto; bottom:0 }
+.meeting[data-scene=feeling] .pollinators { display:none }
+.meeting[data-scene=feeling][data-feeling="1"] .on-sleeve { display:inline }
+.on-sleeve image { animation:wingbeat 1.3s ease infinite alternate; transform-origin:center; transform-box:fill-box }
+.meeting[data-scene=feeling][data-feeling="2"] .garden-wings { display:block }
+.garden-wings i {
+  position:absolute;
+  left:calc(50% + (var(--i) - 3)*17%);
+  top:calc(-9% + (var(--i) - 3)*(var(--i) - 3)*5%);
+  width:9%;
+  aspect-ratio:1.3;
+  background:url(/art/butterfly.webp) center / contain no-repeat;
+  animation:alight .98s calc(.09s*var(--i)) both, wingbeat 1.2s calc(-.41s*var(--i)) ease infinite alternate;
+}
+@keyframes alight { from { opacity:0; translate:0 250%; rotate:22deg } }
+
+/* The last question is the folded note from the plane. */
+.airmail { margin-top:.13em }
+.airmail button { display:block; margin:auto; padding:.25em .66em }
+.airmail img {
+  width:min(19dvh,32vw);
+  margin:0 auto .34em;
+  rotate:6deg;
+  transition:rotate .38s, translate .45s;
+  filter:drop-shadow(.08em .15em .12em #75482838);
+}
+.airmail button:hover img { rotate:0deg; translate:.34em -.14em }
+.airmail button+button { font-style:italic; color:var(--writing); font-size:calc(.86*var(--answer)) }
+.unfolded {
+  width:min(100%,14.5em);
+  margin:auto;
+  animation:open-note .53s ease-out both;
+  transform-origin:50% 65%;
+}
+@keyframes open-note { from {scale:.82 .46;rotate:-4deg;opacity:0} }
+.stationery {
+  color:#49301e;
+  font-size:.81em;
+  line-height:1.16;
+  white-space:pre-line;
+  text-wrap:balance;
+  padding:.63em .58em .52em;
+  background:linear-gradient(168deg,#fff1d6bf,#fff9ebd4),url(/fibres.svg),#f3dbba;
+  clip-path:polygon(1% 3%,24% 1%,46% 3%,93% 0,100% 3%,99% 43%,100% 92%,98% 98%,71% 97%,26% 100%,3% 96%,0 98%,1% 75%,0 24%);
+  text-shadow:none;
+}
+.paper-actions { display:flex; justify-content:center; gap:.58em; margin-top:.1em }
+.paper-actions button {
+  text-decoration:underline;
+  text-underline-offset:.19em;
+  text-decoration-thickness:1px;
+  font-size:calc(var(--answer)*.89);
+  padding:.18em .2em;
+}
+.unfolded input {
+  display:block;
+  width:min(95%,21em);
+  margin:.45em auto 0;
+  border:0;
+  border-bottom:1px solid;
+  color:inherit;
+  background:transparent;
+  font:500 var(--answer)/1.2 var(--serif);
+  min-height:44px;
+  text-align:center;
+  user-select:text;
+  -webkit-user-select:text;
+}
+.unfolded input::placeholder { color:inherit; opacity:.82; font-style:italic }
+@media (max-aspect-ratio:4/3) {
+  .meeting .verse[data-prompt] { top:26%; width:90% }
+}
+@media (max-aspect-ratio:2/3), (max-width:610px) and (orientation:portrait) {
+  .meeting .verse[data-prompt] { width:94%; top:30% }
+  .meeting .verse.meet { top:29% }
+  .meeting .verse.greeting { top:30% }
+  .souvenirs,.flutter { margin-top:.55em }
+  .miniature { height:17vw }
+  .souvenirs button,.flutter button { font-size:min(5.3vw,2.56dvh) }
+  .souvenirs button { padding-bottom:.37em }
+  .stationery {font-size:.86em}
+  .airmail {margin-top:.32em}
+  .airmail img { width:36vw }
+  .paper-actions { gap:.4em }
+  .paper-actions button {font-size:min(5.1vw,2.45dvh)}
+  .verse.meet.leaving small { font-size:.88em }
+}
+@media (max-height:600px) and (orientation:landscape) {
+  .meeting .verse[data-prompt] { width:76%; top:23%; font-size:5.4dvh }
+  .meeting .verse.note { top:25% }
+  .airmail { display:flex;justify-content:center;align-items:center }
+  .airmail button { margin:0 1em }
+  .airmail img { width:12dvh }
+  .flutter { --size:10dvh }
+  .flutter button { padding-top:calc(var(--size) + .8em) }
+  .unfolded input { min-height:30px }
+  .miniature {height:9dvh}
+}
+
+/* Keep the paper in the painting while the ink follows the page scroll. */
+.meeting .verse.note.reading {
+  top:max(3.5dvh,env(safe-area-inset-top));
+  translate:-50% 0;
+  width:min(73vw,86dvh,880px);
+}
+.reading .unfolded { width:100% }
+.reading .stationery {
+  position:relative;
+  padding:1.8dvh 5.6%;
+  font:500 clamp(20px,2.88dvh,30px)/1.32 var(--serif);
+  text-align:left;
+  text-wrap:pretty;
+  -webkit-text-stroke:0;
+  white-space:normal;
+}
+.reading .stationery::after {
+  content:"";
+  position:absolute;
+  bottom:4.5%;
+  left:5.6%;
+  width:88.8%;
+  height:2px;
+  background:#ac703d;
+  transform-origin:left;
+  scale:var(--read,0) 1;
+}
+.reading .letter-window {
+  height:29dvh;
+  overflow:clip;
+  mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent);
+}
+.reading .letter-text { padding-block:.82em; white-space:pre-line; user-select:text; -webkit-user-select:text }
+.reading .letter-text p+p { margin-top:.74em }
+.reading .letter-text :is(p:nth-child(5),p:last-child) {
+  font:400 1.42em/1.2 var(--script);
+  color:#743a24;
+}
+.reading .paper-actions { margin:0 }
+.reading .paper-actions button { font-size:clamp(18px,2.6dvh,27px) }
+.reading .unfolded:has(input:not([hidden])) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  column-gap:.25em;
+  align-items:center;
+}
+.reading .stationery { grid-column:1/-1 }
+.reading .unfolded input { margin:0; padding:.15em; width:100%; min-height:38px; background:color-mix(in srgb,var(--wash) 82%,transparent) }
+.reading input:not([hidden]) + .paper-actions .refold { display:none }
+.verse.note.reading small { margin:0 }
+@media (max-aspect-ratio:1/1) {
+  .meeting .verse.note.reading {
+    top:calc(var(--margin) + 54px);
+    width:min(95vw,710px);
+  }
+  .reading .letter-window { height:calc(44dvh - var(--margin) - 121px) }
+  .reading .stationery { font-size:clamp(19px,3.5vw,25px) }
+}
+@media (max-aspect-ratio:2/3) {
+  .reading .letter-window { height:calc(53dvh - var(--margin) - 121px) }
+}
+@media (max-height:600px) and (orientation:landscape) {
+  .meeting .verse.note.reading { top:1dvh; width:64vw }
+  .reading .stationery { font-size:17px }
+  .reading .letter-window { height:26dvh }
+  .reading .paper-actions button { font-size:16px }
+  .verse.note.reading small { display:none }
+}

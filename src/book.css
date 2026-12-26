@@ -1,0 +1,139 @@
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/alex-brush/latin-400.css";
+@import "@fontsource/great-vibes/latin-400.css";
+@font-face {
+  font-family: Yuji;
+  src: url("/yuji.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --ink: #372d20;
+  --paper: #fff0d8;
+  --red: #ab3622;
+  --gold: #a77436;
+  --margin: clamp(14px, 3.4vmin, 46px);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Alex Brush", "Snell Roundhand", cursive;
+  font: 500 18px var(--serif);
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, p, h1 { margin: 0 }
+button, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent }
+button { background: none; cursor: pointer; border: 0; padding: 0 }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; border-radius: 4px }
+button:disabled { cursor: default }
+[hidden] { display: none !important }
+img { display: block; user-select: none; -webkit-user-drag: none }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#book { height: 100vh; height: 100dvh; position: relative; overflow: hidden; isolation: isolate; outline: none; touch-action: pinch-zoom; user-select: none }
+#cover, .cover-art, #pages, .page, .land, .world, .weather { position: absolute; inset: 0; overflow: hidden }
+.cover-art { width: 100%; height: 100%; animation: paper 17s ease-in-out infinite alternate }
+@keyframes paper { to { scale: 1.018; translate: -.2% .35% } }
+#cover { cursor: pointer; -webkit-tap-highlight-color: transparent }
+.frontispiece {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  color: #682c3a;
+  text-align: center;
+}
+.subtitle {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  font: min(2.1vw,3.45dvh)/1.2 Yuji, serif;
+  color: #8f4539;
+  animation: ink .75s both;
+}
+.subtitle span { letter-spacing: .45em; padding-left: .45em }
+.subtitle svg { width: 3.4em; fill: none; stroke: currentColor; color: #bc7a3e }
+.subtitle .leaflet, .subtitle circle { fill: currentColor; stroke: none }
+.subtitle svg:last-child { scale: -1 1 }
+h1 {
+  margin: .13em 0 0;
+  font: 400 min(13.5vw,21dvh)/1.1 "Great Vibes", var(--script);
+  rotate: -2deg;
+  animation: print .95s .12s both;
+}
+@keyframes ink { from { opacity: 0 } to { opacity: 1 } }
+@keyframes print { from { opacity: 0; filter: blur(5px); translate: 0 4px } }
+#begin {
+  position: relative;
+  width: min(17vw,21dvh);
+  margin-top: 1.8dvh;
+  animation: ink .75s .48s both;
+}
+#begin img {
+  width: 100%;
+  aspect-ratio: 640/388;
+  rotate: -5deg;
+  filter: drop-shadow(0 .4em .4em #81371b3b);
+  animation: float-letter 4s ease-in-out infinite;
+  transition: rotate .35s ease, scale .35s ease;
+}
+#begin:is(:hover,:focus-visible) img { rotate: 1deg; scale: 1.1 }
+#begin:active img { scale: .96 }
+@keyframes float-letter { 50% { translate: 0 -5% } }
+#begin::before, #begin::after {
+  content: "";
+  position: absolute;
+  width: 8%;
+  aspect-ratio: .75;
+  background: #d59a42;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: glint 3s ease-in-out infinite;
+}
+#begin::before { left: -14%; top: 58% }
+#begin::after { right: -12%; top: 6%; animation-delay: -1.4s }
+@keyframes glint { 0%,100% { scale: .25; opacity: 0 } 48% { scale: 1; opacity: 1 } }
+#light, #sound {
+  --size: clamp(44px,5.8vmin,62px);
+  --inset: max(env(safe-area-inset-right), var(--margin));
+  z-index: 5;
+  position: absolute;
+  top: max(env(safe-area-inset-top), var(--margin));
+  height: var(--size);
+  background: #fff5deea;
+  transition: background .4s, color .4s;
+  right: var(--inset);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+#sound { right: calc(var(--inset) + var(--size) + 8px) }
+#light svg, #sound svg { display: block; width: 100%; height: 100% }
+#book:not(.night) .to-day, #book.night .to-night,
+#sound[aria-pressed=true] .off, #sound[aria-pressed=false] .on { display: none }
+#light:hover, #sound:hover { color: var(--red); background: #fff9ec }
+#cover:not([hidden]) ~ :is(#light,#sound) {
+  color: #783649;
+  background: #fff8eefa;
+  box-shadow: 0 2px 9px #5915241c;
+}
+#cover:not([hidden]) ~ :is(#light,#sound):hover { background: #ffeadc }
+#pages:empty { display: none }
+@media (max-aspect-ratio: 27/20) {
+  .frontispiece { top: 43.5% }
+  .subtitle { font-size: min(3.7vw,3.1dvh) }
+  h1 { font-size: min(18vw,18dvh) }
+  #begin { width: min(27vw,19dvh); margin-top: 2.2dvh }
+}
+@media (max-aspect-ratio: 13/20) {
+  .frontispiece { top: 41% }
+  .subtitle { font-size: min(5vw,2.6dvh) }
+  h1 { margin-top: .23em; font-size: 20.5vw }
+  #begin { width: 34vw; margin-top: 3dvh }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+}

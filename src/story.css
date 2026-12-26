@@ -1,0 +1,255 @@
+﻿/* The moving paper edge and each scene's independent camera. */
+.page {
+  --anchor: 50%;
+  --origin: 10%;
+  --duration: .9s;
+  outline: none;
+  background: var(--paper);
+  cursor: pointer;
+}
+.page:is(.meadow,.garden) { cursor: default }
+.reverse { --origin: 90% }
+.page:not(.settled) {
+  mask-image: radial-gradient(ellipse closest-side,#000 75%,#000b 86%,transparent),
+              radial-gradient(ellipse closest-side,#000 63%,transparent),
+              radial-gradient(ellipse closest-side,#000 60%,transparent);
+  mask-repeat: no-repeat;
+  mask-position: var(--origin) 48%, 32% 22%,69% 70%;
+  animation: spread var(--duration) ease-in-out both;
+}
+.unroll, .garden { --origin: 50%; --duration: 1.25s }
+.unroll:not(.settled) {
+  mask-image: linear-gradient(90deg,transparent,#000 8% 92%,transparent);
+  mask-position: center;
+}
+@keyframes spread { from { mask-size: 0% 0% } to { mask-size: 280% 320% } }
+.world { transform-origin: center 63% }
+.panorama, .players, .grasses, .mist { position: absolute; inset: 0; pointer-events: none }
+.panorama { animation: pan 1.6s cubic-bezier(.17,.63,.25,1) both }
+.reverse .panorama { --pan: -4% }
+@keyframes pan { from { transform: scale(1.11) translateX(var(--pan,4%)) } }
+.land {
+  inset: 0 auto auto var(--anchor);
+  translate: calc(-1 * var(--anchor));
+  height: 100%;
+  width: max(100%, 140dvh);
+}
+.valley { --anchor: 52% }
+.lane { --anchor: 46% }
+.tree { --anchor: 29% }
+.dusk { --anchor: 89% }
+.earth { --anchor: 40% }
+.garden { --anchor: 66% }
+.moon { opacity: 0; transition: opacity .85s }
+.night .moon { opacity: 1 }
+.mist {
+  top: 4%;
+  height: 45%;
+  background: radial-gradient(ellipse at 30% 40%, #fffae066, transparent 45%),
+    radial-gradient(ellipse at 90% 32%, #fffae066, transparent 31%);
+  animation: clouds 34s ease-in-out infinite alternate;
+}
+@keyframes clouds { from { translate: -20%; opacity:.19 } to { translate: 14%; opacity: .8 } }
+.night .mist { background: radial-gradient(ellipse at 60% 45%,#bfd7ff4a,transparent 45%) }
+
+/* Write into the open part of each painting. The soft wash follows the words. */
+.caption {
+  color: #472b1c;
+  font: italic 400 clamp(30px, 5.8dvh, 76px)/1.12 var(--script);
+  font-synthesis: none;
+  text-align: center;
+  text-wrap: balance;
+}
+.caption {
+  position: absolute;
+  width: max-content;
+  pointer-events: none;
+}
+.page > .caption {
+  left: var(--text-x, 50%);
+  top: var(--text-y, 20%);
+  translate: -50% -50%;
+  max-width: var(--measure, 60%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-shadow: 0 1px 4px #fff9e7, 0 0 .25em #fff3cf;
+  -webkit-text-stroke: .009em;
+}
+.page > .caption:not(:empty)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -.95em -1.45em;
+  background: radial-gradient(ellipse closest-side, #fff9eafc 16%, #fff5ded9 54%, #fff3d68c 73%, transparent 100%);
+  filter: blur(.12em);
+}
+.valley { --text-x: 63%; --measure: 45% }
+.lane { --text-x: 35%; --measure: 43% }
+.tree { --text-x: 71%; --text-y: 30%; --measure: 43% }
+.dusk { --text-x: 52%; --text-y: 27% }
+.earth { --text-x: 60%; --text-y: 17%; --measure: 52% }
+.dusk > .caption { color: #fff4d5; text-shadow: 0 1px 4px #101739, 0 0 .35em #252347 }
+.dusk > .caption:not(:empty)::before {
+  background: radial-gradient(ellipse closest-side, #14193fbd, #1e285983 62%, transparent);
+}
+.caption p { animation: print .94s .5s both }
+.meadow .caption p { white-space: pre-line }
+/* Keep the old landscape for the page turn, but clear its lettering immediately. */
+#cover[inert] .frontispiece, .page[inert] .caption,
+.entering > .caption, .resting .caption[inert] :is(p,[data-action=yes]) {
+  visibility: hidden;
+}
+.garden.picking .caption { transition: none }
+.asking .caption p, .choices, .again { animation: print .7s both }
+.asking > .caption { pointer-events: auto }
+.asking > .caption:empty { display: none }
+.asking > .caption:not(:empty)::before {
+  background: radial-gradient(ellipse closest-side, #fff9eafc 24%, #fff6e4e8 58%, #fff3d69c 76%, transparent);
+}
+
+/* The hint is attached to the right flower, so the tip follows its sway. */
+.garden .caption {
+  --tip: min(9vw, 5.5em);
+  --edge: #cda36a;
+  font-size: clamp(22px, min(6.6vw, 3.6dvh), 40px);
+  bottom: calc(100% + max(22px, var(--diameter) * .5) + .97em);
+  right: calc(50% - var(--tip));
+  max-width: 72vw;
+  padding: .36em .78em;
+  background: #fff9ed;
+  border: 1px solid var(--edge);
+  border-radius: .65em;
+  box-shadow: 0 .18em .55em #41230c36;
+  opacity: 0;
+  translate: 0 .35em;
+  transition: opacity .24s, translate .24s;
+}
+.garden.settled:not(.picking) .caption {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity .46s, translate .54s cubic-bezier(.18,.8,.22,1);
+}
+.garden .caption p { animation: none }
+.garden .caption::after {
+  content: "";
+  position: absolute;
+  right: var(--tip);
+  bottom: -1px;
+  width: .56em;
+  aspect-ratio: 1;
+  background: inherit;
+  border: solid var(--edge);
+  border-width: 0 1px 1px 0;
+  translate: 50% 50%;
+  rotate: 45deg;
+}
+.choices { display: flex; gap: 1.25em }
+.choices button, .again {
+  position: relative;
+  min-height: 44px;
+  padding: 0 .6em;
+  font-family: var(--serif);
+  font-style: normal;
+  -webkit-text-stroke: 0;
+  font-size: clamp(17px,2.6dvh,32px);
+  font-weight: 600;
+  color: var(--red);
+}
+.choices button { letter-spacing: .09em; text-shadow: 0 1px .3em #fff3d6 }
+.wait-choice { position: relative; display: flex }
+.wait-choice button { color: var(--ink) }
+.choices button::after, .again::after {
+  content: ""; position: absolute; inset: 80% 3% auto; height: 20%;
+  border-top: 1.5px solid currentColor; border-radius: 50%;
+  rotate: -2deg; transition: scale .3s;
+}
+.choices button:hover::after, .again:hover::after { scale: 1.18 1.4 }
+nav {
+  position: absolute;
+  bottom: calc(max(1.3dvh,6px) + env(safe-area-inset-bottom) * .5);
+  left: 50%; translate: -50%;
+}
+nav::before {
+  content: "";
+  position: absolute;
+  inset: -25% -20%;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, #fff1d6f2 24%, #fff1d6d6 64%, transparent);
+}
+.thread {
+  --hit: min(9vw, 8dvh, 42px);
+  width: calc(min(49vw, 42dvh, 500px) + var(--hit));
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+.thread::before, .thread::after {
+  content: ""; height: 1.4px; position: absolute; inset: 49% calc(var(--hit) / 2) auto;
+  background: #ae8868; opacity: .55;
+  border-radius: 50%;
+}
+.thread::after { background: var(--red); transform-origin: left; scale: var(--progress) 1; transition: scale .85s; opacity: 1 }
+.thread button {
+  z-index: 1;
+  flex: 0 0 var(--hit);
+  height: 44px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.thread button::after {
+  position: absolute; content: ""; height: 7px; width: 7px;
+  background: #b99573; border-radius: 48% 50%;
+  transition: background .45s, scale .45s;
+}
+.thread button.past::after, .thread button:enabled:hover::after { background: var(--red) }
+.thread button[aria-current]::after {
+  scale: 1.38; background: var(--red);
+  outline: 1px solid var(--red); outline-offset: 2px;
+}
+.thread button:focus-visible { outline-offset: -6px }
+.paused .page, .paused .page *, .paused .page *::before, .paused .page *::after {
+  animation-play-state: paused !important;
+}
+.paused .thread button[aria-current]::after {
+  background: transparent;
+  border-inline: 2px solid var(--red);
+  border-radius: 0;
+  outline: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .page > .caption {
+    font-size: min(8.6vw, 5dvh);
+    max-width: 86%;
+    top: 24%;
+    left: 50%;
+  }
+  .earth > .caption { top: 21% }
+  .asking > .caption { top: 22% }
+  .land { width: 126dvh }
+  .tree { --anchor: 28% }
+  .earth { --anchor: 35% }
+  .meadow { --anchor: 39% }
+  .garden { --anchor: 68% }
+  /* Leave room for the right flower to sway on narrow screens. */
+  .garden .caption { --tip: 7vw }
+  .choices { gap: .96em }
+  .choices button, .again { font-size: clamp(16px,4vw,24px) }
+}
+@media (max-height: 580px) {
+  .page > .caption { font-size: min(8vw,6dvh,30px) }
+  .asking > .caption { top: 20%; max-width: 78% }
+  .garden .caption { font-size: 20px }
+  .choices button,.again { font-size: 15px; min-height: 32px }
+  nav { bottom: -4px }
+}
+@media (max-height: 620px) and (max-aspect-ratio: 1/1) {
+  .asking > .caption { top: 26% }
+  .earth > .caption { top: 24% }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .valley { --text-x: 54%; --text-y: 25% }
+  .earth { --text-x: 51%; --text-y: 22% }
+}

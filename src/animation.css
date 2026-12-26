@@ -1,0 +1,433 @@
+﻿/* People are anchored at the soles. Every pose is individually painted. */
+.actor, .plot, .kitten {
+  position: absolute;
+  left: 42%; bottom: 16%;
+  translate: -50% 0;
+  height: min(34dvh, 56vw);
+  aspect-ratio: .74;
+  pointer-events: none;
+}
+.actor::before, .kitten::before, .plot::before {
+  content: ""; position: absolute; bottom: -1%; left: 14%;
+  width: 72%; height: 6%; border-radius: 50%;
+  background: #50371288; filter: blur(4px); mix-blend-mode: multiply;
+}
+.body, .fur, .gardener {
+  position: absolute; inset: 0;
+  background: center bottom/contain no-repeat;
+  transform-origin: 50% 98%;
+  animation: breathe 3.8s ease-in-out infinite;
+  scale: var(--facing,1) 1;
+}
+@keyframes breathe { 50% { transform: scaleY(.991) rotate(.35deg) } }
+.standing { background-image: url('/art/boy.webp') }
+.standing::after {
+  content: ""; position: absolute; left: 54.7%; top: 15.35%; height: 3.3%; width: 9%;
+  border-bottom: 1.5px solid #5e3c2b;
+  box-shadow: 1.25em 0 #efc59e;
+  background: #edbd94; border-radius: 50%;
+  font-size: min(1.2dvh,2vw);
+  animation: blink 5.25s steps(1) infinite;
+}
+@keyframes blink { 0%,70%,74% { opacity: 0 } 71% { opacity: 1 } }
+.valley .boy { left: 42%; bottom: 18%; height: min(37dvh, 59vw) }
+.valley .actor { filter: sepia(.15) saturate(1.12) }
+.valley .actor::before, .lane .actor::before { left: -49%; width: 112%; rotate: -9deg }
+.lane .boy { left: 63%; bottom: 18%; height: min(41dvh,65vw); animation: stride 5.6s .35s linear both }
+@keyframes stride { from { left: max(18%, min(16dvh,25vw)) } }
+.walking {
+  background-image: url('/art/step4.webp');
+  animation: gait .76s steps(1) infinite, lift .38s ease-in-out infinite;
+}
+@keyframes gait {
+  0% { background-image: url('/art/step1.webp') }
+  25% { background-image: url('/art/step2.webp') }
+  50% { background-image: url('/art/step3.webp') }
+  75% { background-image: url('/art/step4.webp') }
+}
+@keyframes lift { 50% { translate: 0 -2% } }
+.lane .walking { background-image:url(/art/step3.webp); animation-duration:1.17s,.585s; animation-iteration-count:5,10 }
+.tree .actor { left: 34%; bottom: 20%; height: min(29dvh,47vw); aspect-ratio: .84 }
+.seated { background-image: url('/art/sit.webp'); animation: sit .95s .38s backwards,breathe 4s 1.35s infinite }
+@keyframes sit {
+  0%,40% { background-image: url('/art/lower.webp'); transform: translateY(-2%) scale(1.06) }
+  60% { background-image: url('/art/sit.webp'); transform: translateY(0) scale(1) }
+}
+.dusk .actor { left: 39%; bottom: 17%; height: min(31dvh,55vw) }
+.sky, .watching { background-image: url('/art/look.webp') }
+.dusk .sky { animation: lookup 2.5s ease-out, breathe 4.6s 2.5s infinite }
+@keyframes lookup { from { rotate: 5deg; translate:-3% } }
+.dusk .land { animation: evening 3s both }
+@keyframes evening { from { filter: brightness(1.7) sepia(.72) } }
+.night :is(.actor,.kitten,.grasses,.garden-plants .stalk) { filter: brightness(.77) saturate(.84) drop-shadow(0 0 3px #b6d9ff59) }
+
+.night .players::after { content:""; position:absolute; inset:0; background: #26459355; mix-blend-mode: multiply; mask-image: linear-gradient(transparent 24%,black) }
+.garden :is(.actor,.kitten,.grasses,.stalk) { transition: filter 3s }
+
+/* Dig, drop, cover and pour. One animation cycle has four painted key poses. */
+.plot { left: 47%; bottom: 18%; height: min(48dvh,76vw); aspect-ratio:1 }
+.plot::before { width: 86%; left: 3% }
+.gardener {
+  background-image: url('/art/water.webp');
+  animation: work 6s both, breathe 3s 6s infinite;
+  transform-origin: 19% 96%;
+}
+@keyframes work {
+  0%,14%,28% { background-image:url('/art/dig.webp'); transform:rotate(-4deg) }
+  21%,32% { background-image:url('/art/dig.webp'); transform:rotate(1deg) }
+  33%,48% { background-image:url('/art/sow.webp'); transform:rotate(0) }
+  49%,61% { background-image:url('/art/pat.webp'); transform:rotate(-2deg) }
+  55%,65% { background-image:url('/art/pat.webp'); transform:rotate(0) }
+  66%,100% { background-image:url('/art/water.webp'); transform:rotate(-2deg) }
+  74%,90% { background-image:url('/art/water.webp'); transform:rotate(3deg) }
+}
+.soil {
+  position: absolute; right: -9%; bottom: 1%; width: 41%; height: 9%;
+  border-radius: 50%; filter: blur(2px);
+  background: radial-gradient(ellipse,#2e190f,#532a0eab,transparent 72%);
+  animation: hole 5.6s both;
+}
+@keyframes hole {
+  0%,15% { opacity:0; scale:.1 }
+  32%,52% {opacity:1;scale:1}
+  63% {opacity:.38; scale:1}
+  100% {opacity:.85;scale:1.25}
+}
+.grain {
+  position: absolute; right: 16%; top: 50%; width: 2.7%; height: 4.5%; border-radius: 35% 65% 50%;
+  background: linear-gradient(90deg,#2c190d 40%, #d0b079 50%,#382215 65%);
+  animation: falls .59s 2.28s ease-in both;
+}
+@keyframes falls { from {opacity:0} 8%,94% {opacity:1} to { opacity:0; top:92%; rotate:72deg } }
+.drops { position: absolute; left: 93%; top:78%; width: 100%; height:100%; animation: pour 1.88s 4.12s both }
+.drops i { position:absolute; width: .65%; height: 3.9%; border-radius: 60%; background:#ddf1ff; box-shadow: -1px 0 #44788a; animation: drip .56s calc(4.12s + var(--d)) ease-in 3 both }
+@keyframes pour { 0%,100% {opacity:0} 15%,80% {opacity:1} }
+@keyframes drip { from { top:0; left:0; rotate:-62deg } 65% {opacity:1} to {top:18%;left:var(--x);opacity:0;rotate:-12deg} }
+
+/* The leaves open from their stem joints, then the head unfurls over the bud. */
+
+.meadow .land { animation: spring 6s both }
+@keyframes spring { from { filter:sepia(.44) saturate(.65) } to { filter:saturate(1.12) } }
+.meadow .boy { left:49%; bottom:23%; height:min(30dvh,50vw) }
+.bank, .field, .garden-plants { position:absolute; inset:0 }
+.plant {
+  --diameter: min(calc(var(--h) * .48), 20vw);
+  position:absolute; width:var(--diameter); height:var(--h);
+  left:var(--x); bottom:var(--base); translate:-50%;
+  transform-origin: bottom;
+  animation: sway 6.6s var(--wind) infinite ease-in-out alternate;
+}
+@keyframes sway { from {rotate: -1deg} to {rotate: 1.8deg} }
+.stalk { position:absolute; inset:0; transform-origin:bottom }
+.stalk::before {
+  content:""; position:absolute; width:5%; height:100%; left:47%;
+  border-radius:55% 32% 25% 40%;
+  background: linear-gradient(90deg,#354023,#738341 49%,#a49e5c 78%,#48542c);
+}
+.leaf { position:absolute; width:68%; aspect-ratio:1.22; bottom:calc(5% + var(--n) * 17%); right:49%;
+  background: url('/art/leaf.webp') center/contain no-repeat; transform-origin: 97% 88%; rotate:-13deg;
+}
+.leaf1,.leaf3 {scale:-1 1; rotate:18deg; right:46%}
+.leaf2,.leaf3 {width:53%}
+.leaf3 {rotate:-9deg}
+.disc, .bud { display:block; position:absolute; inset:0 0 auto; translate:0 -50%; aspect-ratio:1; border-radius:50% }
+.disc img {width:100%; height:100%; object-fit:contain; transition:scale .55s}
+.bud { background:url('/art/bud.webp') center/contain no-repeat; scale: .56; rotate:-36deg; opacity:0 }
+.budding .bud {opacity:1}
+.meadow .stalk { animation: shoot 3.9s var(--delay) cubic-bezier(.26,.55,.33,.96) both }
+@keyframes shoot { 0% {scale:.18 0} 23% {scale:.45 .19} 60% {scale:.85 .66} 100% {scale:1} }
+@keyframes unfurl { from { transform: scale(.01) rotate(42deg) } }
+.plant:not(.young) .stalk::after {
+  content:""; position:absolute; inset:-2% auto -3% -17%; width:106%;
+  background:url('/art/stem.webp') center/100% 100% no-repeat;
+  transform-origin:50% 100%;
+}
+.plant:not(.young):nth-child(3n) .stalk::after {background-image:url('/art/stem2.webp')}
+.plant:not(.young):nth-child(even) .stalk::after {scale:-1 1; left:10%}
+.stalk :is(.disc,.bud) {z-index:1}
+.garden .plant:not(.young) .leaf, .garden .plant:not(.young) .stalk::before {display:none}
+.meadow .stalk::after { animation: ink 1.3s calc(var(--delay) + 2.7s) backwards }
+.meadow .stalk::before {animation: ink 1s calc(var(--delay) + 3s) reverse forwards}
+.meadow .leaf {animation: unfurl 1.75s calc(var(--delay) + var(--n)*.44s + .42s) both, ink .9s calc(var(--delay) + 3.1s) reverse forwards}
+.meadow .bud {
+  filter:hue-rotate(32deg) saturate(.76);
+  animation: budding 2.15s calc(var(--delay) + 2s) both;
+}
+@keyframes budding { from { scale:.05; opacity:0 } to {scale:.55;opacity:1} }
+.entering .bud { animation: ink .68s calc(var(--delay) * .28) reverse forwards }
+.entering .disc { animation: open 1.35s calc(var(--delay) * .28) both }
+@keyframes open { from {scale:0;rotate:-14deg} 76% {scale:1.03} }
+.bank { filter:saturate(.89) }
+.resting .boy { height:min(23dvh,38vw); aspect-ratio:.86; bottom: 23% }
+.resting .body { background-image: url('/art/sad.webp'); animation:sit .8s backwards, sigh 4.4s .8s infinite }
+@keyframes sigh {
+  32% { transform: scaleY(1.018) }
+  58%,72% { transform: scaleY(.97) rotate(1.5deg) }
+}
+.entering .world {animation: through 2.55s .8s both}
+.entering .field {animation: through 1.95s .8s both; transform-origin:50% 70%}
+@keyframes through { to {transform: scale(2.1); filter:saturate(1.45) brightness(1.13)} }
+
+/* Picking the flower and carrying it across the path. */
+.garden .boy { left:48%; bottom:19%; height:min(29dvh,50vw); aspect-ratio:.79; transform-origin:50% 100%; z-index:2 }
+.garden .garden-plants { pointer-events:none }
+.garden .pickable { --diameter: min(calc(var(--h) * .56), 18vw); z-index: 1 }
+.garden .plant::before {
+  content:"";position:absolute;bottom:-2%;left:7%;width:77%;height:6%;
+  border-radius:50%;background:#52391959;filter:blur(4px);
+}
+.garden .young .stalk {transform-origin:bottom;scale:.88 .83}
+.garden .young .stalk::before {height:82%;bottom:0}
+.garden .pickable .disc { pointer-events:auto; min-width:44px; min-height:44px }
+.garden .disc:is(:hover,:focus-visible,.chosen) img { scale:1.14 }
+.garden .disc:focus-visible { outline:2px solid #fff3d9; border-radius: 50% }
+.picking .plant { animation-play-state:paused }
+.garden .lifting .stalk { scale:1 var(--lift); transition:scale .54s ease-out }
+.garden .lifting .disc { scale:var(--size-x) var(--size-y); transition:scale .54s ease-out }
+.garden .lifting .disc img { scale:1 }
+.garden .approaching { animation: walk-to var(--walk-time) linear forwards }
+@keyframes walk-to { to { left:var(--stop) } }
+.reaching {
+  background-image:url('/art/grasp.webp');
+  translate: calc(var(--facing) * 14%) 0;
+  animation: pluck .7s both;
+}
+@keyframes pluck { 0% { rotate:-4deg } 63% { rotate:4deg } }
+.garden .departing { animation: carry-away var(--carry-time) linear forwards }
+@keyframes carry-away {
+  from { left:var(--stop) }
+  to { left:var(--away); bottom:8%; scale:1.15 }
+}
+.joyful {
+  --step1:url('/art/joy1.webp'); --step2:url('/art/joy2.webp');
+  --step3:url('/art/joy3.webp'); --step4:url('/art/joy4.webp');
+}
+.carrying,.holding {
+  --step1:url('/art/carry1.webp'); --step2:url('/art/carry2.webp');
+  --step3:url('/art/carry3.webp'); --step4:url('/art/carry4.webp');
+}
+.holding { background-image:var(--step2); animation: raise-flower .62s both }
+@keyframes raise-flower { 45% { translate:0 -3% } }
+.joyful,.carrying {
+  background-image:var(--step2);
+  animation: happy-steps .84s steps(1) infinite, lift .42s ease-in-out infinite;
+}
+@keyframes happy-steps {
+  0%,100% { background-image: var(--step1) }
+  25% { background-image: var(--step2) }
+  50% { background-image: var(--step3) }
+  75% { background-image: var(--step4) }
+}
+.garden.fading { opacity:0; animation:ink 1s ease-in-out reverse both }
+
+/* Only the reader can choose. The kitten reaches just the tip of the ink stroke. */
+.asking .choices {
+  --size:min(13.5dvh,25vw,162px);
+  padding-top: max(6px,calc(var(--size) * .63 - 25px));
+}
+.playmate {
+  position:absolute;
+  width:var(--size);
+  aspect-ratio:664/448;
+  left:calc(100% - var(--size) * .16);
+  bottom:calc(20% - var(--size) * .055);
+  background:url('/art/bat.webp') center/contain no-repeat;
+  pointer-events:none;
+}
+.resting .choices, .resting .caption[inert] p { animation:none }
+.resting .playmate { animation: swat 1.12s steps(1) 2 }
+.resting [data-action=wait] {
+  transform-origin:78% 86%;
+  animation: nudge 1.12s ease-in-out 2, ink .32s 1.91s reverse forwards;
+}
+.resting [data-action=wait]::after { animation: pluck-line 1.12s ease-out 2 }
+@keyframes swat {
+  0%,79% {background-image:url('/art/crouch.webp')}
+  20% {background-image:url('/art/raise.webp')}
+  42% {background-image:url('/art/bat.webp')}
+}
+@keyframes nudge {
+  0%,41%,100% {transform:none; color:var(--ink)}
+  50% {transform:translate(-.5em,.13em) rotate(-8deg); color:var(--red)}
+  66% {transform:translate(.04em,-.08em) rotate(4deg)}
+  83% {transform:rotate(-1deg)}
+}
+@keyframes pluck-line {
+  0%,41%,100% {scale:1;rotate:-2deg}
+  50% {scale:1.28 2.1;rotate:4deg}
+  68% {scale:.94 1.2;rotate:-6deg}
+}
+.resting {
+  --cat-x:calc(49% - min(13.5dvh,24vw));
+  --cat-height:min(11dvh,18vw);
+  --cat-floor: .78;
+  --cat-y:calc(100% * var(--cat-floor) - var(--cat-height) * .5);
+}
+.kitten {
+  aspect-ratio:1.35;
+}
+.arrive {
+  z-index: 3;
+  height:var(--cat-height);
+  left:var(--cat-x);
+  top:var(--cat-y);
+  bottom:auto;
+  translate:-50% -50%;
+  animation: approach 1.8s linear both;
+}
+@keyframes approach {
+  0% {left:var(--launch-x);top:var(--launch-y)}
+  21% {left:calc(50% + 5vw);top:calc(var(--cat-y) - 3dvh)}
+  38% {left:calc(var(--cat-x) + 12vw);top:calc(var(--cat-y) + 5dvh)}
+  100% {left:var(--cat-x);top:var(--cat-y)}
+}
+.fur {
+  background-image: url('/art/curl.webp');
+  animation: breathe 2.65s ease-in-out infinite;
+}
+.arrive .fur {
+  animation: leap .68s, pad .56s .68s steps(1) 2, pounce .68s 1.8s,
+             settle 2.46s 2.48s steps(1) forwards, breathe 3s 2.48s infinite;
+}
+@keyframes leap {
+  0%,100% {background-image:url('/art/jump.webp')}
+  0% {rotate:28deg}
+  100% {rotate:-12deg}
+}
+@keyframes pounce {
+  0% { background-image:url('/art/raise.webp'); translate:0 0 }
+  40% { background-image:url('/art/bat.webp'); translate:-6% -8% }
+  75% { background-image:url('/art/bat.webp'); translate:-7% 0 }
+  100% { background-image:url('/art/crouch.webp'); translate:0 0 }
+}
+@keyframes pad {
+  0%,100% {scale:-1 1}
+  0% {background-image:url('/art/paw1.webp')}
+  25%,75% {background-image:url('/art/paw2.webp')}
+  50% {background-image:url('/art/paw3.webp')}
+}
+@keyframes settle {
+  0% { background-image:url('/art/alert.webp') }
+  61% { background-image:url('/art/rest.webp') }
+  100% { background-image:url('/art/curl.webp') }
+}
+.fur i {
+  position:absolute; inset:0; background:url('/art/curl.webp') bottom/contain no-repeat;
+  clip-path:ellipse(33% 10% at 39% 89%);
+  transform-origin:15% 85%; opacity:0;
+  animation: twitch 9s 6.7s infinite;
+}
+@keyframes twitch { 0%,7%,100% {opacity:0} 1%,6% {opacity:1;rotate:0deg} 3% {rotate:-5deg} }
+.arrive .fur i {animation-delay:5s}
+.asleep { left:39%; bottom:18%; height:min(10dvh,16vw); z-index:1 }
+
+@media (max-aspect-ratio:1/1) {
+  .valley .boy { left:42% }
+  .tree .boy { left:48% }
+  .dusk .boy { left:31% }
+  .lane .boy { left:65%; animation-duration:3.45s }
+  .lane .walking { animation-iteration-count:3,6 }
+  .plot { left:43%; height:min(42dvh,72vw) }
+  .meadow .plant { height:calc(var(--h) * .8); --diameter:min(calc(var(--h)*.35),22vw) }
+  .field .plant:nth-child(4),.field .plant:nth-child(5) { display:none }
+  .field .plant:nth-child(3) { left:20% }
+  .field .plant:nth-child(6) { left:80% }
+  .garden .boy { left:46%; height:min(27dvh,44vw) }
+  .garden .plant { --diameter:min(17vw,11dvh) }
+  .garden .plant:nth-child(2) {left:14%}
+  .garden .plant:nth-child(4) {left:72%}
+  .garden .plant:nth-child(5) {left:89%}
+  .garden .plant { height:min(var(--h),47vw) }
+  .garden .plant:nth-child(4) { height:min(23dvh,38vw) }
+  .garden .plant:nth-child(2) { height:min(25dvh,35vw) }
+  .garden .plant:nth-child(3) { height:11dvh }
+  .resting { --cat-floor:.77; --cat-x:24% }
+  .asleep {left:32%;bottom:18%;height:14vw}
+}
+/* Foreground, airborne seeds and lights */
+.weather { pointer-events:none; z-index:1 }
+.petal {
+  position:absolute; top:-6%; width: clamp(9px,1.45vw,30px); aspect-ratio:2.6;
+  border-radius: 100% 0 100% 0;
+  background:linear-gradient(145deg,#c3801a 4%,#ffc448 39%,#ebb343 59%,#a95d08);
+  animation: wind 14s infinite linear;
+  opacity: .77;
+}
+.petal:nth-child(even) { scale:.55; filter:blur(.65px) }
+/* The second tap frees the petal, which comes down beneath the kitten's paw. */
+.resting .play-petal {
+  z-index: 3;
+  --paw-x: calc(var(--cat-x) - var(--cat-height) * .63);
+  --paw-y: calc(var(--cat-y) + var(--cat-height) * .32);
+  width:clamp(21px,3.3dvh,38px);
+  translate:-50% -50%;
+  scale:1; filter:drop-shadow(0 1px 1px #74361b85);
+  pointer-events:none;
+  animation: chase 4.15s 1.59s ease-in-out both;
+}
+@keyframes chase {
+  0% {left:var(--origin-x);top:var(--origin-y);rotate:-18deg;opacity:0}
+  3% {opacity:1}
+  28% {left:calc(var(--cat-x) - 6vw);top:49%;rotate:46deg}
+  54% {left:var(--cat-x);top:calc(var(--paw-y) - 7dvh);rotate:-27deg}
+  66% {left:var(--paw-x);top:var(--paw-y);rotate:26deg}
+  79% {left:calc(var(--paw-x) - 3vw);top:calc(var(--paw-y) - 9dvh);rotate:-60deg}
+  94% {opacity:1}
+  100% {left:calc(var(--cat-x) - 6vw);top:calc(var(--paw-y) + 2dvh);rotate:15deg;opacity:0}
+}
+@keyframes wind {
+  0% { transform: translate(0,0) rotate(-30deg); opacity:0 }
+  10% { opacity:.58 }
+  36% { transform: translate(5vw,31dvh) rotate(55deg) rotateX(45deg) }
+  65% { transform: translate(-3vw,59dvh) rotate(-22deg) rotateX(-34deg); opacity:.75 }
+  92%,100% { transform: translate(8vw,98dvh) rotate(70deg); opacity:0 }
+}
+.tree .petal,.lane .petal,.earth .petal { background: linear-gradient(140deg,#474722,#bfa449) }
+#cover .weather {z-index:0; mask-image:linear-gradient(90deg,#000 15%,transparent 34% 66%,#000 85%)}
+#cover .petal {
+  width:clamp(12px,1.6vw,30px);
+  aspect-ratio:1.65;
+  border-radius:70% 20% 80% 20%;
+  background:linear-gradient(145deg,#ee7780,#ffd6d2 45%,#ffa5ac 70%,#c8425d);
+  clip-path:polygon(0 0,100% 0,82% 32%,100% 25%,100% 100%,0 100%);
+}
+.grasses i {
+  position:absolute; bottom:-3%; width: max(32vw,41dvh); aspect-ratio:3;
+  background:url('/art/grass.webp') left bottom/contain no-repeat;
+  left:-4%; transform-origin:bottom; animation:grass 5.7s ease-in-out infinite alternate;
+}
+.grasses i+i { left:auto; right:-5%; scale:-1 1; animation-delay:-4s }
+@keyframes grass { from { transform:skewX(-3deg) } to {transform:skewX(4deg)} }
+.stars,.flies { position:absolute; inset:0 0 60%; animation: ink 1s both; pointer-events:none }
+.flies { inset: 38% 0 8% }
+.stars i,.flies i {
+  position:absolute; width:calc(1.2px + .36px * var(--i)); aspect-ratio:1;
+  background:ivory; box-shadow:0 0 6px #fff8c9; border-radius:50%;
+  animation:twinkle 3.5s ease infinite alternate;
+}
+@keyframes twinkle { from {opacity:.16;scale:.72} }
+.flies i { background:#fff398; box-shadow:0 0 9px #ffda52,0 0 16px #ffe696; animation:firefly 6s ease-in-out infinite alternate }
+@keyframes firefly { from {opacity:.15} 55% {opacity:1} to {translate:3vw -6dvh;opacity:.46} }
+#book:not(.night) :is(.flies,.stars), .night :is(.pollinators,.weather) {display:none}
+.bee,.butterfly {position:absolute; left:11%; top:50%; animation:fly 9s ease-in-out infinite alternate}
+.second { left:70%; top:51%; animation-delay:-5s; animation-duration:13s }
+.bee {width:clamp(20px,2.1vw,39px);aspect-ratio:1.15;background:url(/art/bee.webp) center/contain no-repeat;animation-duration:5s;top:62%;left:14%}
+.bee.second {left:68%;animation-delay:-2.25s;top:58%}
+.butterfly {width:clamp(34px,4.3vw,72px);aspect-ratio:1.3}
+.butterfly::before { content:"";position:absolute;inset:0;background:url(/art/butterfly.webp) center/contain no-repeat;animation:flap .38s ease-in-out infinite alternate }
+.butterfly.second { scale:.78; filter:brightness(1.15); }
+@keyframes flap {from {transform:rotateY(72deg)}}
+@keyframes fly {
+  0% { translate:1vw 0;rotate:-5deg }
+  40% { translate:6vw -12dvh;rotate:24deg }
+  70% { translate:13vw -7dvh;rotate:8deg }
+  100% { translate:16vw -18dvh;rotate:-17deg }
+}
+@media (prefers-reduced-motion:reduce) {
+  .garden .approaching { left:var(--stop) }
+  .resting [data-action=wait] {color:var(--red); rotate:-5deg}
+  .meadow .stalk::before,.meadow .leaf { display:none }
+  .weather, .standing::after,.drops,.grain,.fur i { display:none }
+  .lane .walking {background-image:url('/art/step3.webp')}
+  .arrive .fur {background-image:url('/art/curl.webp')}
+}

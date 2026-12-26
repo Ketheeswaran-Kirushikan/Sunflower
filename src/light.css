@@ -1,0 +1,59 @@
+/* The garden has two paintings. Tint the other pages without tinting the text. */
+#cover picture { position:absolute; inset:0; isolation:isolate }
+#cover picture::after, .page:not(.garden) .panorama::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(#152043 1%,#354d82 38%,#617aa4 68%,#364d78);
+  mix-blend-mode:multiply;
+  opacity:0;
+  transition:opacity .75s;
+}
+.night #cover picture::after,
+.night .page:not(.garden,.dusk) .panorama::after { opacity:1 }
+#cover picture::after {
+  background:
+    radial-gradient(ellipse at top left, #a28fc799, transparent 35%),
+    radial-gradient(ellipse at 50% 89%, #d8beeb66, transparent 47%),
+    linear-gradient(#162756, #304875 46%, #5d73af 76%, #3e5898 90%, #1c2b5e);
+}
+.night .page:not(.garden,.dusk) .panorama {
+  background-color:#28375d;
+}
+.night .page:not(.garden,.dusk) .land { filter:saturate(.62) }
+.night .meadow .land { animation:none }
+.night .dusk .land { animation:none }
+/* Keep the remembered twilight soft in daylight and let its indigo show at night. */
+#book:not(.night) .dusk .panorama::after {
+  opacity:1;
+  background:linear-gradient(#66372f66, #ff94513d 65%, transparent);
+  mix-blend-mode:screen;
+}
+.night .meadow :is(.bank,.field), .night .plot {
+  filter:brightness(.78) saturate(.8);
+}
+.night .page > .caption {
+  color:#fff5da;
+  text-shadow:0 1px 5px #080f2e, 0 0 .4em #191e39;
+}
+.night .page > .caption:not(:empty)::before {
+  background:radial-gradient(ellipse closest-side,#0f1d40de 10%,#17254ebd 56%,#1525477a 75%,transparent);
+}
+.night .choices button, .night .again {
+  color:#ffcf78;
+  text-shadow:0 1px 4px #121c36;
+}
+.night .wait-choice button { color:#fff3df }
+.night .frontispiece { color:#fff0cf }
+.night .subtitle { color:#ffd4c4 }
+.night .subtitle svg { color:#e8ba6f }
+.night #begin img { filter:drop-shadow(0 0 14px #ffce9759) }
+.night #begin::before, .night #begin::after { background:#ffdb88 }
+.night nav { --red:#ff8067 }
+.night nav::before {
+  background:radial-gradient(ellipse closest-side, #111e3ae6 30%, #121f3dc7 60%, transparent);
+}
+.night .thread::before { background:#f8deb3 }
+.night .thread button:disabled::after { background:#dfc9a1 }
+.night :is(.frontispiece,.caption) button:focus-visible { outline-color:#ffe3ac }
