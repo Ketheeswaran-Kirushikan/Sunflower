@@ -209,7 +209,7 @@ export function followFlight(page, motion, signal, resume, audio) {
   const pages = page.parentElement
   let range, size, progress = resume
   const meeting = directMeeting(page, signal, audio, extend)
-  const note = page.querySelector('.note')
+  const note = page.querySelector('.notice')
   const paper = note.querySelector('.letter-window')
   const ink = note.querySelector('.letter-text')
   const hint = note.querySelector('small')

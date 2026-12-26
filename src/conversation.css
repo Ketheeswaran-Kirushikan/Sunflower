@@ -11,7 +11,7 @@
   transition:color .26s;
 }
 .verse[data-prompt] button[aria-pressed=true] { color:var(--writing) }
-.verse[data-prompt] small,.gesture {
+.verse[data-prompt] small {
   display:block;
   font:italic 600 clamp(17px,2.45dvh,28px)/1.14 var(--serif);
   -webkit-text-stroke:0;
@@ -23,21 +23,21 @@
 .invitation { transition:opacity .5s,translate .6s }
 .meet.leaving .invitation { opacity:0; translate:0 -.35em; pointer-events:none; visibility:hidden; transition:opacity .5s,translate .6s,visibility 0s .6s }
 .verse.meet.leaving small { top:32%; font:400 .78em/1.1 var(--script) }
-.meet .answers {
+.verse .answers {
   display:flex;
   align-items:center;
   justify-content:center;
   margin:.44em auto 0;
   gap:1.15em;
 }
-.meet .answers button {
+.verse .answers button {
   font-size:calc(var(--answer)*1.09);
   min-width:3.7em;
   padding:.2em;
   position:relative;
   letter-spacing:.085em;
 }
-.meet .answers button::after {
+.verse .answers button::after {
   content:"";
   position:absolute;
   inset:85% 5% 0;
@@ -46,18 +46,18 @@
   rotate:-3deg;
   transition:scale .3s;
 }
-.meet .answers button:hover::after { scale:1.24 1.1 }
+.verse .answers button:hover::after { scale:1.24 1.1 }
 
 /* Little painted objects, each with a handwritten ink mark when chosen. */
-.souvenirs,.flutter {
+.souvenirs {
   width:min(100%,11em);
   display:grid;
   grid-template-columns:repeat(3,1fr);
   margin:.28em auto 0;
   position:relative;
 }
-.souvenirs button,.flutter button { position:relative; isolation:isolate }
-.miniature {
+.souvenirs button { position:relative; isolation:isolate }
+.souvenirs .miniature {
   display:block;
   margin:0 auto .32em;
   height:min(10.5dvh,15vw);
@@ -66,7 +66,7 @@
   transition:rotate .38s, scale .38s;
   filter:drop-shadow(0 .1em .09em #4c26052b);
 }
-.miniature img { width:100%; height:100%; object-fit:contain }
+.souvenirs .miniature img { width:100%; height:100%; object-fit:contain }
 .souvenirs button:nth-child(2) img {
   height:auto;
   width:113%;
@@ -86,103 +86,10 @@
   transform-origin:left;
 }
 @keyframes mark-answer { from {scale:0 1} }
-.laughing-pose,.on-sleeve,.little-friend,.garden-wings { display:none }
-.meeting:is([data-scene=notice][data-notice],[data-scene=feeling][data-feeling="2"]) .waiting-pose { display:none }
-.meeting:is([data-scene=notice][data-notice],[data-scene=feeling][data-feeling="2"]) .laughing-pose { display:inline }
-.meeting[data-scene=notice][data-notice="2"] .little-friend {
-  display:block;
-  position:absolute;
-  height:32%;
-  left:-8%;
-  bottom:-1%;
-  animation:sneak-in .55s both;
-}
-@keyframes sneak-in { from { translate:-65% 15%; opacity:0 } }
+.laughing-pose { display:none }
+.meeting[data-scene=notice][data-notice] .waiting-pose { display:none }
+.meeting[data-scene=notice][data-notice] .laughing-pose { display:inline }
 
-/* The butterfly follows the finger. All three labels also work on their own. */
-.flutter {
-  --landing:50%;
-  --size:clamp(46px,min(13vw,8.7dvh),97px);
-  width:min(100%,12em);
-  touch-action:pan-y pinch-zoom;
-  cursor:grab;
-  margin-top:.33em;
-}
-.flutter button {
-  padding:calc(var(--size) + 1.15em) .04em .34em;
-  text-wrap:balance;
-  cursor:inherit;
-}
-.flutter button::before {
-  content:"";
-  position:absolute;
-  top:calc(var(--size) + .46em);
-  left:50%;
-  width:.43em;
-  height:.43em;
-  translate:-50% -50%;
-  background:var(--wash);
-  border:1.5px solid var(--accent);
-  border-radius:50%;
-}
-.flutter button:nth-of-type(2)::before { top:calc(var(--size) - .15em) }
-.flutter button:hover::before { scale:1.25 }
-.flutter button[aria-pressed=true]::before { background:var(--accent); box-shadow:0 0 .38em #eaaf39a8 }
-.flight-thread {
-  width:69%;
-  height:calc(var(--answer)*1.05);
-  position:absolute;
-  top:calc(var(--size) - var(--answer)*.32);
-  left:15.5%;
-  stroke:var(--accent);
-  fill:none;
-  stroke-dasharray:3 3;
-}
-.flight-thread path { vector-effect:non-scaling-stroke; stroke-width:1.35px }
-.wanderer {
-  position:absolute;
-  left:var(--landing);
-  top:0;
-  translate:-50% -10%;
-  width:var(--size);
-  pointer-events:none;
-  transition:left .54s cubic-bezier(.23,.74,.26,1);
-}
-.wanderer img { width:100%; animation:wingbeat 1.5s ease-in-out infinite alternate }
-@keyframes wingbeat { to { transform:rotateY(48deg) rotateZ(-5deg) } }
-.flutter.dragging { cursor:grabbing }
-.dragging .wanderer { transition:none }
-.feeling[data-selection="0"] .flutter { --landing:16.6667% }
-.feeling[data-selection="2"] .flutter { --landing:83.3333% }
-.feeling.selected .gesture { visibility:hidden }
-.verse.feeling small { top:auto; bottom:0 }
-.meeting[data-scene=feeling] .pollinators { display:none }
-.meeting[data-scene=feeling][data-feeling="1"] .on-sleeve { display:inline }
-.on-sleeve image { animation:wingbeat 1.3s ease infinite alternate; transform-origin:center; transform-box:fill-box }
-.meeting[data-scene=feeling][data-feeling="2"] .garden-wings { display:block }
-.garden-wings i {
-  position:absolute;
-  left:calc(50% + (var(--i) - 3)*17%);
-  top:calc(-9% + (var(--i) - 3)*(var(--i) - 3)*5%);
-  width:9%;
-  aspect-ratio:1.3;
-  background:url(/art/butterfly.webp) center / contain no-repeat;
-  animation:alight .98s calc(.09s*var(--i)) both, wingbeat 1.2s calc(-.41s*var(--i)) ease infinite alternate;
-}
-@keyframes alight { from { opacity:0; translate:0 250%; rotate:22deg } }
-
-/* The last question is the folded note from the plane. */
-.airmail { margin-top:.13em }
-.airmail button { display:block; margin:auto; padding:.25em .66em }
-.airmail img {
-  width:min(19dvh,32vw);
-  margin:0 auto .34em;
-  rotate:6deg;
-  transition:rotate .38s, translate .45s;
-  filter:drop-shadow(.08em .15em .12em #75482838);
-}
-.airmail button:hover img { rotate:0deg; translate:.34em -.14em }
-.airmail button+button { font-style:italic; color:var(--writing); font-size:calc(.86*var(--answer)) }
 .unfolded {
   width:min(100%,14.5em);
   margin:auto;
@@ -231,31 +138,23 @@
   .meeting .verse[data-prompt] { width:94%; top:30% }
   .meeting .verse.meet { top:29% }
   .meeting .verse.greeting { top:30% }
-  .souvenirs,.flutter { margin-top:.55em }
-  .miniature { height:17vw }
-  .souvenirs button,.flutter button { font-size:min(5.3vw,2.56dvh) }
+  .souvenirs { margin-top:.55em }
+  .souvenirs .miniature { height:17vw }
+  .souvenirs button { font-size:min(5.3vw,2.56dvh) }
   .souvenirs button { padding-bottom:.37em }
   .stationery {font-size:.86em}
-  .airmail {margin-top:.32em}
-  .airmail img { width:36vw }
   .paper-actions { gap:.4em }
   .paper-actions button {font-size:min(5.1vw,2.45dvh)}
   .verse.meet.leaving small { font-size:.88em }
 }
 @media (max-height:600px) and (orientation:landscape) {
   .meeting .verse[data-prompt] { width:76%; top:23%; font-size:5.4dvh }
-  .meeting .verse.note { top:25% }
-  .airmail { display:flex;justify-content:center;align-items:center }
-  .airmail button { margin:0 1em }
-  .airmail img { width:12dvh }
-  .flutter { --size:10dvh }
-  .flutter button { padding-top:calc(var(--size) + .8em) }
   .unfolded input { min-height:30px }
-  .miniature {height:9dvh}
+  .souvenirs .miniature {height:9dvh}
 }
 
 /* Keep the paper in the painting while the ink follows the page scroll. */
-.meeting .verse.note.reading {
+.meeting .verse.notice.reading {
   top:max(3.5dvh,env(safe-area-inset-top));
   translate:-50% 0;
   width:min(73vw,86dvh,880px);
@@ -303,9 +202,9 @@
 .reading .stationery { grid-column:1/-1 }
 .reading .unfolded input { margin:0; padding:.15em; width:100%; min-height:38px; background:color-mix(in srgb,var(--wash) 82%,transparent) }
 .reading input:not([hidden]) + .paper-actions .refold { display:none }
-.verse.note.reading small { margin:0 }
+.verse.notice.reading small { margin:0 }
 @media (max-aspect-ratio:1/1) {
-  .meeting .verse.note.reading {
+  .meeting .verse.notice.reading {
     top:calc(var(--margin) + 54px);
     width:min(95vw,710px);
   }
@@ -316,9 +215,9 @@
   .reading .letter-window { height:calc(53dvh - var(--margin) - 121px) }
 }
 @media (max-height:600px) and (orientation:landscape) {
-  .meeting .verse.note.reading { top:1dvh; width:64vw }
+  .meeting .verse.notice.reading { top:1dvh; width:64vw }
   .reading .stationery { font-size:17px }
   .reading .letter-window { height:26dvh }
   .reading .paper-actions button { font-size:16px }
-  .verse.note.reading small { display:none }
+  .verse.notice.reading small { display:none }
 }

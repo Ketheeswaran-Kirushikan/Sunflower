@@ -1,4 +1,5 @@
 import './meeting.css'
+import './reactions.css'
 import { ease, mix } from './flight.js'
 import { art, breeze, stars } from './scenes.js'
 import { pairMarkup, handover } from './handover.js'
@@ -7,6 +8,15 @@ import { prompts, dialogue, conversation } from './conversation.js'
 import { bedroomMarkup, finalChapter } from './room.js'
 
 const apology = ["I'm sorry for the delay.",'It took me some time to grow this.']
+
+// The reduced motion view keeps the same flowers still, scattered
+// around her silhouette. The animated view uses their x positions as lanes.
+const blossoms = [
+  [16,24],[64,8],[91,68],[35,13],[76,38],[8,67],[54,4],[30,87],
+  [20,49],[77,83],[91,31],[50,21],[96,6],[62,95],[68,58],[1,42],
+  [14,93],[87,51],[30,68],[8,9],[48,88],[42,55],[81,15],[98,90],
+  [59,66],[37,32]
+]
 
 export function meetingMarkup(garden,room) {
   return `<section class="meeting" aria-label="The meeting" hidden>
@@ -20,8 +30,10 @@ export function meetingMarkup(garden,room) {
     <div class="first-look" aria-hidden="true"><img alt="" src="${art('tharshi')}"></div>
     <p class="verse greeting" hidden>There you are…</p>
     <div class="together" aria-hidden="true">${pairMarkup()}
-      <img class="little-friend" src="${art('alert')}" alt="">
-      <div class="garden-wings">${Array.from({length:7},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div>
+      <img class="play-along" src="${art('play-along')}" alt="">
+      <div class="little-friend"><i></i></div><i class="toy-leaf"></i>
+      <div class="shower">${blossoms.map(([x,y],i)=>
+        `<i style="--x:${x}%;--y:${y}%;--delay:${-((i*173)%400)/100}s;--fall:${3.8+i%5*.55}s;--drift:${i%2 ? -1 : 1}"></i>`).join('')}</div>
     </div>
     <div class="borders" aria-hidden="true">
       <div class="grasses"><i></i><i></i></div>
@@ -145,8 +157,28 @@ export function directMeeting(page,signal,audio,extend) {
     const group = target.closest('[data-prompt]')
     const id = group.dataset.prompt
     const n = Number(target.dataset.option)
+    if (group!==current) return
+    if (id==='notice') {
+      // Let a different souvenir lead into a fresh invitation.
+      choices.delete('feeling')
+      delete root.dataset.feeling
+      const question = get('.feeling')
+      question.classList.remove('selected')
+      delete question.dataset.selection
+      question.querySelector('small').hidden = true
+      question.querySelector('.missing').hidden = false
+      question.querySelector('.comfort').hidden = true
+      const bypass = question.querySelector('[data-option="1"]')
+      bypass.classList.remove('flown')
+      bypass.removeAttribute('aria-label')
+      question.querySelectorAll('[data-option]').forEach(button=>button.setAttribute('aria-pressed','false'))
+      delete root.dataset.notice
+    }
     choices.set(id,n)
     group.querySelectorAll('[data-option]').forEach(b=>b.setAttribute('aria-pressed',b===target))
+    // Restart the cue when another response has its own timing.
+    group.querySelector('small').hidden = true
+    void group.offsetWidth
     group.querySelector('small').hidden = false
     group.classList.add('selected')
     const reply = respond(group,n)
@@ -163,7 +195,7 @@ export function directMeeting(page,signal,audio,extend) {
     pair.classList.add('nod')
     reacting = setTimeout(()=>pair.classList.remove('nod'),750)
     audio.rustle()
-    say(id==='note' && n===0 ? reply : reply + ' Scroll to continue.')
+    say(id==='notice' && n===1 ? reply : reply + ' Scroll to continue.')
     extend(limit())
   },{signal})
   signal.addEventListener('abort',()=>clearTimeout(reacting),{once:true})
@@ -189,7 +221,11 @@ export function directMeeting(page,signal,audio,extend) {
         current.classList.remove('leaving')
       }
       current = next
-      if (current) say(current.querySelector('.question')?.textContent ?? prompts[index].line)
+      if (current) {
+        if (current.classList.contains('reading')) say('The note is open. Scroll to read it.')
+        else if (current.dataset.prompt==='feeling' && choices.get('feeling')===0) say('They share a long hug.')
+        else say(current.querySelector('.question')?.textContent ?? prompts[index].line)
+      }
     }
     if (current) {
       const d = p-prompts[index].stop
@@ -204,7 +240,7 @@ export function directMeeting(page,signal,audio,extend) {
     reveal(sorry,first)
     sorry.lastElementChild.style.opacity = second
     const scene = !p ? 'flight' : intro ? 'greeting' : next ? prompts[index].id : first ? second>.5 ? 'explain' : 'apology'
-      : finalScene || (p>=.869 ? 'received' : p>.79 ? 'offer' : p<.17 ? 'exit' : 'walk')
+      : finalScene || (p>=.869 ? 'received' : p>.79 ? 'offer' : p<.17 ? 'exit' : p>.53 ? 'together' : 'walk')
     if (root.dataset.scene!==scene) {
       root.dataset.scene=scene
       const text = {
@@ -224,5 +260,5 @@ export function directMeeting(page,signal,audio,extend) {
       if (text) say(text)
     }
   }
-  return {paint,limit, noteStop:prompts.find(item=>item.id==='note').stop}
+  return {paint,limit, noteStop:prompts.find(item=>item.id==='notice').stop}
 }

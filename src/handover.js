@@ -9,11 +9,16 @@ const painted = (key,w,h,clip='') => `<image href="${art(key)}" width="${w}" hei
   ${clip ? 'clip-path="url(#'+clip+')"' : ''}/>`
 
 export function pairMarkup() {
+  // Paint the couple behind the stem, then his closed hand over it.
+  const hug = (layer,clip) => `<g class="${layer}" transform="translate(-243.45 -41) scale(.9)">
+    ${painted('embrace',541,990,clip)}
+  </g>`
   return `<svg class="pair" viewBox="-550 0 1100 850" aria-hidden="true">
     <defs>
       ${cut('bloom-cut','M269 38H400V218H302L299 201 276 200 263 186 232 177V154L267 151 261 94 268 78Z M273 237L284 239 274 298H256Z')}
       ${cut('rest-cut','M0 0H262V149H226L252 206 266 210 267 235 255 247 256 369H300V520H0Z')}
       ${cut('grip-cut','M256 216L271 200 282 202 297 201 302 216 295 237 278 238 260 231Z')}
+      ${cut('hug-grip-cut','M296 365L378 347Q394 318 414 320L417 332Q443 329 436 373L424 389H378L298 407Z')}
       ${cut('lower-cut','M0 0H278V101L253 151 253 243 205 258 239 353 249 349 258 389 239 438 252 850H0Z')}
       ${cut('shirt-cut','M0 0H310V265H186Q217 295 230 375L272 530H300V850H0Z')}
       ${cut('offer-cut','M188 268Q200 260 240 271L463 265V390H226Q188 353 188 268Z')}
@@ -40,7 +45,6 @@ export function pairMarkup() {
         ${painted('giving',463,850,'shirt-cut')}
       </g>
       <g class="turned" transform="translate(-145 0)">${painted('beside',290,850)}</g>
-      <g class="on-sleeve" transform="translate(-145 268)">${painted('butterfly',61,46)}</g>
     </g>
     <g class="hers">
       <ellipse class="floor-print" cy="846" rx="210" ry="33" fill="url(#foot-shadow)"/>
@@ -63,6 +67,7 @@ export function pairMarkup() {
       </g>
       <g class="holding-profile" transform="translate(-233 0)">${painted('in-hand',377,850)}</g>
     </g>
+    ${hug('embrace')}
     <g class="gift">
       <g class="sway">
         <g transform="scale(1.7) translate(-281 -219)">
@@ -73,6 +78,7 @@ export function pairMarkup() {
       </g>
       <g class="grip" transform="scale(1.7) translate(-281 -219)">${painted('at-rest',411,520,'grip-cut')}</g>
     </g>
+    ${hug('hug-grip','hug-grip-cut')}
     <g class="her-grip">${painted('accepting',346,850,'fingers-cut')}</g>
   </svg>`
 }

@@ -122,7 +122,7 @@
   border:solid #a76a35;
   border-width:1px 1px 0 0;
 }
-.miniature {
+.pull-tip .miniature {
   width:30px;
   height:46px;
   object-fit:cover;
@@ -162,7 +162,7 @@
   .pull-tip { width:60vw; right:39px; padding:13px 10px 1px }
   .pull-tip p:first-of-type { font-size:22px }
   .pull-tip p+p { font-size:16.5px }
-  .miniature { margin:-4px 1px -4px 2px; width:22px; height:40px }
+  .pull-tip .miniature { margin:-4px 1px -4px 2px; width:22px; height:40px }
   .pull-hand { left:calc(100% + 26px); width:49px }
 }
 @media (min-aspect-ratio:2/3) and (max-aspect-ratio:4/3) {
@@ -179,7 +179,7 @@
   .pull-tip p+p { font-size:clamp(14px,3.9dvh,17px); padding-top:.15em }
   .pull-tip::after { bottom:4px }
   .pull-tip button { font-size:16px; padding:0 .4em; position:absolute; right:10px; bottom:calc(50% - 22px) }
-  .miniature { width:21px; margin:0 4px 0 0 }
+  .pull-tip .miniature { width:21px; margin:0 4px 0 0 }
   .pull-hand { left:calc(100% + 30px); width:45px }
 }
 @media (prefers-reduced-motion:reduce) {

@@ -33,7 +33,9 @@ Scroll down to walk him to the terminal, fly over the coast and watch him come o
 
 She appears in the foreground before the boy asks to come closer. Hover over **NO**, tap it, or focus it and press Enter to play with the kitten. Skip, Escape or waiting for the kitten to finish returns to the question without answering it. Choose **YES** to walk with him.
 
-Choose the first thing you noticed, then slide the butterfly or tap a word to tell him how you felt. You can also focus a word and use the left and right arrow keys. Open his paper plane to read the letter or keep it folded. Scroll to read at your own pace. When the line along the bottom of the paper fills, the next part of the scroll takes you to the sunflower handover. **Ask me something** lets you type an optional question. Enter or Escape tucks it away so you can keep scrolling.
+In **What did you notice first?**, choose **The kitten** to watch it weave around her ankles and bat a petal back to her. **The flower** brings a shower of sunflowers. Only **Your grin** opens the letter. Scroll to read the letter, or choose **Fold it up** to try another scene. **Ask me something** lets you type an optional question. Enter or Escape tucks it away.
+
+Scroll on to **Did you miss me, da?** Choose **Yes** for a long hug and a few words of reassurance. Hover over **No**, tap it, or press Enter while it has focus and the butterflies will carry the word away. **Keep walking** lets you continue without answering. Scroll on when you're ready for the sunflower handover.
 
 Keep scrolling after the handover to follow her home. In **A Little Light in Her Room**, the light fades and the sunflower begins to glow. Pull or tap the hanging cord to switch the ceiling light on and off. With a keyboard, Tab to **Bedroom ceiling light** and press Enter or Space. The light stays as you leave it when you scroll back. The illustrated hint appears once per tab session.
 
@@ -46,7 +48,7 @@ You can scroll back to revisit answers and retrace the handover. The choices and
 - `src/scenes.js` defines the copy, scene layers, growth stages, time calculation and preloading.
 - `src/main.js` coordinates input, transitions, and cleanup. The end of `pick()` calls `turn(7)` for the flight and meeting.
 - `src/meeting.js` controls the first look, walk and handover. The document grows to the next unanswered question while the original flight distance stays fixed.
-- `src/conversation.js` supplies the illustrated choices, butterfly movement, paper plane and optional question.
+- `src/conversation.js` supplies the illustrated choices, letter and optional question. `src/reactions.css` animates the kitten, shower of flowers, butterflies and hug.
 - `src/interlude.js` handles the kitten, the NO label and the skip control. `src/handover.js` clips the sunflower from the original airport painting and moves it between the illustrated hands.
 - `src/journey.js` and `src/journey.css` pin the illustration in the document and set the scene from the absolute vertical scroll position. The two airports have separate wide, square and tall paintings. The boy's path uses the doors in each painting as reference points.
 - `src/room.js` and `src/room.css` carry the same SVG sunflower from her hand into a vase. Each of the three window paintings has a measured table position. The room starts with the ceiling light off.
@@ -65,4 +67,4 @@ You can scroll back to revisit answers and retrace the handover. The choices and
 
 `npm test` exercises Dubai day and night boundaries and samples both flight paths for continuity. After a build, `npm run check:ui` launches a temporary preview server and tests the story in Chromium. If a fresh environment needs the test browser, install it with `npx playwright install chromium`. Screenshots go to `.checks/`.
 
-The browser checks cover five screen sizes, touch, mouse and keyboard input, sound, flower selection and replay. They compare the flight and handover in both scroll directions, check the kitten's return, revisit the conversation and exercise the optional input. They also check the bedroom hint placement, the identity of the flower, repeated cord pulls, keyboard operation, light state across reverse scrolling, and both routes home from work.
+The browser checks cover five screen sizes, touch, mouse and keyboard input, sound, flower selection and replay. They compare the flight and handover in both scroll directions, check the kitten's return, play both routes through the reunion, and verify that only the grin opens the letter. They also check the bedroom hint placement, the identity of the flower, repeated cord pulls, keyboard operation, light state across reverse scrolling, and both routes home from work.
